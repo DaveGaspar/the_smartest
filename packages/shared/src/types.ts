@@ -367,6 +367,10 @@ export interface GameState {
   tiebreak: TiebreakState | null;
   adjustments: Record<ScoreRound, Record<string, number>>;
   timer: TimerState | null;
+  /** Last timer id handed out (ids never repeat within a game). */
+  timerSeq: number;
+  /** Final ranking of each round once its results are computed (best first). */
+  rankings: Partial<Record<ScoreRound, string[]>>;
   display: DisplayState;
   audio: AudioState;
   volume: VolumeState;

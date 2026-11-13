@@ -24,7 +24,8 @@ setStoredPinHash(pinHash ?? null);
 
 const http = createServer();
 const io = createSocketServer(http);
-const game = new Orchestrator(io);
+const game = new Orchestrator(io, repo);
+if (game.restore()) console.log('  Restored the running game (timers are paused).');
 const services = createServices(repo, game);
 http.on('request', createApp(services));
 attachSocketHandlers(io, game);

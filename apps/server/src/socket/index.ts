@@ -81,6 +81,12 @@ function onAdmin(socket: AppSocket, game: Orchestrator): void {
     respond(ack, () => {
       const action = adminActionSchema.parse(raw);
       game.dispatch({ type: 'admin', action });
+      if (action.type === 'kick') {
+        const room = `p:${action.playerId}`;
+        socket.nsp.to(room).emit('session:invalid');
+        socket.nsp.in(room).socketsJoin('guests');
+        socket.nsp.in(room).socketsLeave(room);
+      }
       return undefined;
     }),
   );

@@ -20,7 +20,7 @@ function NoGame() {
   const open = async () => {
     setBusy(true);
     try {
-      await api('/api/game/lobby', { method: 'POST' });
+      await api('/api/game/quick', { method: 'POST', json: {} });
     } catch (err) {
       toast.error(tMessage(err instanceof ApiError ? err.error : { key: 'errors.server' }));
     } finally {

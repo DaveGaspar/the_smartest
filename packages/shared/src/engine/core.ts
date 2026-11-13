@@ -31,12 +31,18 @@ export interface Effects {
   notices: I18nMessage[];
   /** Arbitrary reply for the caller (e.g. decipher guess result). */
   reply?: unknown;
-  /** Event-log entry for overrides and other notable actions. */
+  /** Event-log entries for overrides and other notable actions. */
   log: { type: string; payload: unknown }[];
+  /** Answer-key fixes to write back to the question bank. */
+  regrades: { questionId: string; correctIndex: number }[];
+  /** Decipher words used (bump `timesUsed`). */
+  wordsUsed: string[];
+  /** The game just ended (WINNER or ABORTED). */
+  finished: boolean;
 }
 
 export function newEffects(): Effects {
-  return { cues: [], used: [], notices: [], log: [] };
+  return { cues: [], used: [], notices: [], log: [], regrades: [], wordsUsed: [], finished: false };
 }
 
 export function fail(key: string, params?: Record<string, string | number>): never {
