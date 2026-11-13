@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+
+# Runtime data (database, uploads, secrets)
+apps/server/data/
+data/
+
+# Tooling
+coverage/
+.vite/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings (shared settings.json is committed)
+.claude/settings.local.json
+.claude/launch.json

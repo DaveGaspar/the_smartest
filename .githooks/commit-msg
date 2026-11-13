@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+// commit-msg hook (works with Git on Linux and Windows).
+// 1. Removes Claude attribution lines (co-author trailers, "Generated with Claude Code", Claude-Session).
+// 2. Rejects the commit if the message is empty or longer than 25 words (# comment lines ignored).
+// Written with a dynamic import so it runs whether Node treats this extensionless file as CJS or ESM.
+
+const MAX_WORDS = 25;
+
+(async () => {
+  const fs = await import('node:fs');
+  const file = process.argv[2];
+  if (!file) {
+    console.error('commit-msg: no message file given');
+    process.exit(1);
+  }
+
+  const original = fs.readFileSync(file, 'utf8');
+  const eol = original.includes('\r\n') ? '\r\n' : '\n';
+  const lines = original.split(/\r?\n/);
+
+  const isAttribution = (line) =>
+    (/^\s*co-authored-by:/i.test(line) && /(claude|anthropic)/i.test(line)) ||
+    /generated with \[?claude code/i.test(line) ||
+    /^\s*claude-session:/i.test(line);
+
+  const kept = lines.filter((line) => !isAttribution(line));
+  // Drop trailing blank lines left behind by removed trailers.
+  while (kept.length > 0 && kept[kept.length - 1].trim() === '') kept.pop();
+
+  if (kept.length !== lines.length) {
+    fs.writeFileSync(file, kept.join(eol) + eol, 'utf8');
+  }
+
+  // Count words, ignoring comments and everything below a `git commit -v` scissors line.
+  const scissors = /^#\s*-+\s*>8\s*-+\s*$/;
+  const cut = kept.findIndex((line) => scissors.test(line));
+  const body = (cut === -1 ? kept : kept.slice(0, cut)).filter((line) => !line.startsWith('#'));
+  const words = body.join(' ').split(/\s+/).filter(Boolean);
+
+  if (words.length === 0) {
+    console.error('commit-msg: the commit message is empty.');
+    process.exit(1);
+  }
+  if (words.length > MAX_WORDS) {
+    console.error(
+      `commit-msg: the commit message has ${words.length} words; the limit is ${MAX_WORDS} (subject and body together).`,
+    );
+    process.exit(1);
+  }
+})().catch((err) => {
+  console.error('commit-msg: hook failed:', err);
+  process.exit(1);
+});

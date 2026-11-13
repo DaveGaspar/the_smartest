@@ -1,0 +1,49 @@
+{
+  "name": "the-smartest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ամենախելացին / The Brainiest: a local, offline, bilingual live quiz game show.",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/client"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm run dev -w @smartest/server\" \"npm run dev -w @smartest/client\"",
+    "build": "npm run build -w @smartest/client && npm run build -w @smartest/server",
+    "start": "npm run start -w @smartest/server",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate": "npm run db:migrate -w @smartest/server",
+    "db:generate": "npm run db:generate -w @smartest/server",
+    "seed": "npm run seed -w @smartest/server",
+    "bots": "tsx scripts/bots.ts",
+    "hooks": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.14.0",
+    "eslint-plugin-i18next": "^6.1.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.14.0",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "better-sqlite3": false
+  }
+}
