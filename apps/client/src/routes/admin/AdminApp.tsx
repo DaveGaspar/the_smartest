@@ -18,6 +18,11 @@ import { setActiveSocket, useAdminStore } from '@/store/surface';
 import { Login } from './Login';
 import { LivePage } from './live/LivePage';
 import { PlayersPage } from './PlayersPage';
+import { ImportExportPage } from './ImportExportPage';
+import { SettingsPage } from './SettingsPage';
+import { DecipherWordsPage } from './content/DecipherWordsPage';
+import { QuestionsPage } from './content/QuestionsPage';
+import { TopicsPage } from './content/TopicsPage';
 
 interface Section {
   path: string;
@@ -28,6 +33,11 @@ interface Section {
 const SECTIONS: Section[] = [
   { path: '', labelKey: 'admin.nav.live', element: LivePage },
   { path: 'players', labelKey: 'admin.nav.players', element: PlayersPage },
+  { path: 'questions', labelKey: 'admin.nav.questions', element: QuestionsPage },
+  { path: 'topics', labelKey: 'admin.nav.topics', element: TopicsPage },
+  { path: 'decipher', labelKey: 'admin.nav.decipher', element: DecipherWordsPage },
+  { path: 'import', labelKey: 'admin.nav.importExport', element: ImportExportPage },
+  { path: 'settings', labelKey: 'admin.nav.settings', element: SettingsPage },
 ];
 
 function useAdminSocket(token: string | null, onUnauthorized: () => void) {
@@ -107,7 +117,7 @@ export default function AdminApp() {
               {SECTIONS.map((s) => (
                 <NavLink
                   key={s.path}
-                  to={s.path}
+                  to={`/admin/${s.path}`}
                   end
                   onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
@@ -141,7 +151,7 @@ export default function AdminApp() {
                 {SECTIONS.map((s) => (
                   <Route key={s.path} path={s.path} element={<s.element />} />
                 ))}
-                <Route path="*" element={<Navigate to="" replace />} />
+                <Route path="*" element={<Navigate to="/admin" replace />} />
               </Routes>
             </main>
           </div>

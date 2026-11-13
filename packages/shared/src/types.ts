@@ -23,6 +23,7 @@ export interface Topic {
   name_hy: string;
   name_en: string;
   emoji: string | null;
+  isDemo: boolean;
   createdAt: number;
 }
 

@@ -38,6 +38,7 @@ export const topicInputSchema = z.object({
   name_hy: reqText(80),
   name_en: reqText(80),
   emoji: optText(16),
+  isDemo: z.boolean().default(false),
 });
 export type TopicInput = z.output<typeof topicInputSchema>;
 
