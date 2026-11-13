@@ -215,8 +215,12 @@ export function toPublicState(state: GameState, rt: RuntimeInfo): PublicState {
       r1Questions: state.r1.questionIds.length,
       r1Advance: state.settings.r1Advance,
       r2Advance: state.settings.r2Advance,
-      r3TurnsPerPlayer: state.settings.r3TurnsPerPlayer,
+      r2TurnSec: state.settings.r2TurnSec,
       r2Circles: state.r2.circles.length,
+      r3TurnsPerPlayer: state.settings.r3TurnsPerPlayer,
+      r3LineLength: state.settings.r3LineLength,
+      r3LineBonus: state.settings.r3LineBonus,
+      maxPlayers: state.settings.maxPlayers,
     },
   };
 }

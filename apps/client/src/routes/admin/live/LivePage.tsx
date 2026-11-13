@@ -1,23 +1,25 @@
-import { MonitorCheck, MonitorX } from 'lucide-react';
+import type { AdminState } from '@smartest/shared';
+import { AlertTriangle, Flag, Wand2, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { toast } from 'sonner';
-import { LanguageToggle } from '@/components/game/LanguageToggle';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { tMessage } from '@/i18n';
 import { ApiError, api } from '@/lib/api';
-import { joinUrlFor } from '@/lib/hooks';
 import { useAdminStore } from '@/store/surface';
-import { KickButton, RenameButton } from '../PlayerControls';
 import { useAdminAction } from '../useAction';
+import { LiveHeader } from './LiveHeader';
+import { EndPanel, IntroPanel, LobbyPanel, R1Panel, ResultsPanel, TiebreakPanel } from './panels';
+import { PrimaryButton } from './PrimaryButton';
+import { Scoreboard } from './Scoreboard';
+import { Toolbar } from './Toolbar';
 
 function NoGame() {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
-  const open = async () => {
+  const quick = async () => {
     setBusy(true);
     try {
       await api('/api/game/quick', { method: 'POST', json: {} });
@@ -34,11 +36,45 @@ function NoGame() {
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-muted-foreground">{t('admin.noGameHint')}</p>
-        <Button size="lg" className="h-12" onClick={open} disabled={busy}>
-          {t('admin.openLobby')}
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild size="lg" className="h-12">
+            <Link to="/admin/new">
+              <Wand2 />
+              {t('admin.wizard.title')}
+            </Link>
+          </Button>
+          <Button size="lg" variant="outline" className="h-12" onClick={quick} disabled={busy}>
+            <Zap />
+            {t('admin.wizard.quickGame')}
+          </Button>
+        </div>
       </CardContent>
     </Card>
+  );
+}
+
+function PhasePanel({ admin }: { admin: AdminState }) {
+  const p = admin.game.phase;
+  if (p === 'LOBBY') return <LobbyPanel admin={admin} />;
+  if (p === 'R1_QUESTION' || p === 'R1_REVEAL') return <R1Panel admin={admin} />;
+  if (p.endsWith('_RESULTS') && p !== 'DECIPHER_RESULTS') return <ResultsPanel admin={admin} />;
+  if (p.startsWith('TIEBREAK')) return <TiebreakPanel admin={admin} />;
+  if (p === 'WINNER' || p === 'ABORTED') return <EndPanel admin={admin} />;
+  return <IntroPanel admin={admin} />;
+}
+
+function WinnerDecided({ admin }: { admin: AdminState }) {
+  const { t } = useTranslation();
+  const { run } = useAdminAction();
+  if (!admin.winnerDecided) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-warning bg-warning/10 px-4 py-3">
+      <Flag className="size-5 text-warning" />
+      <span className="flex-1 text-sm">{t('admin.live.winnerDecidedHint')}</span>
+      <Button className="min-h-11" onClick={() => void run({ type: 'endGameDecided' })}>
+        {t('admin.live.endGameDecided')}
+      </Button>
+    </div>
   );
 }
 
@@ -46,79 +82,31 @@ export function LivePage() {
   const { t } = useTranslation();
   const admin = useAdminStore((s) => s.state);
   const ready = useAdminStore((s) => s.ready);
-  const { run } = useAdminAction();
   if (!ready) return <p className="text-muted-foreground">{t('common.loading')}</p>;
   if (!admin) return <NoGame />;
 
-  const g = admin.game;
-  const online = new Set(admin.online);
-  const seated = g.players.filter((p) => p.status !== 'kicked');
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <Badge className="h-8 px-3 text-sm">{t(`rounds.${g.phase}`)}</Badge>
-        <span className="flex items-center gap-2 text-sm text-muted-foreground">
-          {admin.dashboards > 0 ? <MonitorCheck className="size-4 text-success" /> : <MonitorX className="size-4 text-destructive" />}
-          {admin.dashboards > 0 ? t('admin.dashboardOnline') : t('admin.dashboardOffline')}
-        </span>
-        <span className="text-sm text-muted-foreground">
-          {t('admin.playersOnline', { online: seated.filter((p) => online.has(p.id)).length, total: seated.length })}
-        </span>
-        <div className="flex-1" />
-        <span className="text-sm text-muted-foreground">{t('admin.dashboardLanguage')}</span>
-        <LanguageToggle
-          value={g.display.language}
-          onChange={(language) => void run({ type: 'display', patch: { language } })}
-          className="bg-secondary"
-        />
+    <div className="flex min-h-[calc(100dvh-8rem)] flex-col gap-4">
+      <LiveHeader admin={admin} />
+      {admin.warnings.map((w, i) => (
+        <div key={i} className="flex items-center gap-2 rounded-lg bg-warning/10 px-3 py-2 text-sm text-warning">
+          <AlertTriangle className="size-4 flex-none" />
+          {tMessage(w)}
+        </div>
+      ))}
+      <WinnerDecided admin={admin} />
+      <div className="grid flex-1 gap-4 lg:grid-cols-[1fr_340px]">
+        <div className="min-w-0">
+          <PhasePanel admin={admin} />
+        </div>
+        {admin.game.phase !== 'LOBBY' && (
+          <div>
+            <Scoreboard admin={admin} />
+          </div>
+        )}
       </div>
-
-      <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('admin.nav.players')}</CardTitle>
-          </CardHeader>
-          <CardContent className="divide-y divide-border">
-            {seated.length === 0 && <p className="py-4 text-muted-foreground">{t('admin.noPlayers')}</p>}
-            {seated.map((p) => (
-              <div key={p.id} className="flex min-h-14 items-center gap-3 py-1">
-                <span className="text-2xl">{p.avatar}</span>
-                <span className="min-w-0 flex-1 truncate font-medium">{p.name}</span>
-                {!online.has(p.id) && <Badge variant="outline">{t('admin.offline')}</Badge>}
-                <RenameButton player={p} />
-                <KickButton player={p} />
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('admin.joinAddress')}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="rounded-lg bg-secondary px-3 py-2 font-mono text-sm break-all">{joinUrlFor(admin.joinHost)}</div>
-            {admin.lanHosts.length > 1 && (
-              <div className="space-y-1">
-                <div className="text-sm text-muted-foreground">{t('admin.advertisedIp')}</div>
-                <Select value={admin.joinHost} onValueChange={(host) => void run({ type: 'display', patch: { advertisedHost: host } })}>
-                  <SelectTrigger className="h-11 w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {admin.lanHosts.map((h) => (
-                      <SelectItem key={h} value={h}>
-                        {h}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
+      <Toolbar admin={admin} />
+      <PrimaryButton admin={admin} />
     </div>
   );
 }

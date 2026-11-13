@@ -137,7 +137,7 @@ function replaceWithSpare(state: GameState, fx: Effects, cell: number): string |
   const pool = topicId ? state.r3.spares[spareKey(topicId, c.points)] : undefined;
   const spare = pool?.shift() ?? null;
   c.questionId = spare;
-  if (!spare) fx.notices.push({ key: 'notices.sparesOut' });
+  if (!spare) fx.notices.push({ key: 'admin.notice.sparesOut' });
   return spare;
 }
 

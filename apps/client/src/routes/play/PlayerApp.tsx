@@ -9,6 +9,10 @@ import { connectSocket } from '@/lib/socket';
 import { useConnection } from '@/store/connection';
 import { setActiveSocket, usePlayerStore } from '@/store/surface';
 import { JoinScreen } from './JoinScreen';
+import { TimerPill } from '@/components/game/Timer';
+import { R1Screen } from './screens/R1Screen';
+import { TiebreakScreen } from './screens/TiebreakScreen';
+import { MiniLeaderboard, ResultsScreen, SpectatorScreen, WatchScreen } from './screens/WatchScreens';
 
 const TOKEN_KEY = 'smartest.player.token';
 
@@ -68,11 +72,31 @@ function Screen({ state, onJoined }: { state: PlayerState | null; onJoined: (r: 
     if (state.phase === 'LOBBY') return <JoinScreen onJoined={onJoined} />;
     return <Centered icon="📺" title={t('player.joinClosed')} hint={t('player.joinClosedHint')} />;
   }
+  const me = state.me;
+  if (state.phase === 'LOBBY') return <LobbyWait state={state} />;
+  if (state.phase === 'WINNER' || state.phase === 'ABORTED') return <FinalScreen state={state} />;
+  if (state.phase.startsWith('TIEBREAK') && state.tiebreak) return <TiebreakScreen state={state} />;
+  if (state.results && state.phase.endsWith('_RESULTS')) return <ResultsScreen state={state} />;
+  // Eliminated players watch the live leaderboard.
+  if (me.status !== 'active') return <SpectatorScreen state={state} />;
   switch (state.phase) {
-    case 'LOBBY':
+    case 'R1_QUESTION':
+    case 'R1_REVEAL':
+      return state.r1?.question ? <R1Screen state={state} /> : <WatchScreen state={state} />;
     default:
-      return <LobbyWait state={state} />;
+      return <WatchScreen state={state} />;
   }
+}
+
+function FinalScreen({ state }: { state: PlayerState }) {
+  const { t } = useTranslation();
+  const place = state.me?.place;
+  return (
+    <div className="flex flex-1 flex-col gap-5">
+      <Centered icon={place === 1 ? '🏆' : '🎉'} title={place ? t('player.yourRank', { place }) : t(`rounds.${state.phase}`)} />
+      <MiniLeaderboard state={state} />
+    </div>
+  );
 }
 
 export default function PlayerApp() {
@@ -125,7 +149,10 @@ export default function PlayerApp() {
             {title}
           </span>
         </div>
-        <LanguageToggle value={lang} onChange={setLang} />
+        <div className="flex items-center gap-2">
+          {state?.timer && state.me && !state.timer.expired && <TimerPill timer={state.timer} className="text-sm" />}
+          <LanguageToggle value={lang} onChange={setLang} />
+        </div>
       </header>
       <main className="flex flex-1 flex-col">
         {ready ? <Screen state={state} onJoined={onJoined} /> : <Centered icon="⏳" title={t('common.loading')} />}

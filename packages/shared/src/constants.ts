@@ -85,3 +85,6 @@ export const UPLOAD_LIMITS = {
   imageMimes: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml'],
   audioMimes: ['audio/mpeg', 'audio/mp3', 'audio/ogg', 'audio/wav', 'audio/x-wav', 'audio/wave', 'audio/mp4', 'audio/x-m4a', 'audio/aac', 'audio/webm', 'audio/flac'],
 } as const;
+
+/** Letters of the four multiple-choice options. */
+export const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;

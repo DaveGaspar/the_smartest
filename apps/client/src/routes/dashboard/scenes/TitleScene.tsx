@@ -1,9 +1,7 @@
 import { motion } from 'motion/react';
-import { useTranslation } from 'react-i18next';
 
 /** Title / holding card. */
 export function TitleScene({ title, subtitle }: { title: string; subtitle?: string }) {
-  const { t } = useTranslation();
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center">
       <motion.div
@@ -24,14 +22,16 @@ export function TitleScene({ title, subtitle }: { title: string; subtitle?: stri
         animate={{ scale: [1, 1.08, 1] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
       />
-      <motion.div
-        className="eyebrow relative mb-8 text-[34px]"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-      >
-        {subtitle ?? t('common.appTitle')}
-      </motion.div>
+      {subtitle && (
+        <motion.div
+          className="eyebrow relative mb-8 text-[34px]"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
+          {subtitle}
+        </motion.div>
+      )}
       <motion.h1
         className="display-title gradient-title relative text-center text-[200px]"
         initial={{ opacity: 0, scale: 1.15, filter: 'blur(12px)' }}

@@ -7,31 +7,62 @@ import { connectSocket } from '@/lib/socket';
 import { useLang } from '@/lib/hooks';
 import { useConnection } from '@/store/connection';
 import { setActiveSocket, useDashboardStore } from '@/store/surface';
+import { LeaderboardOverlay, QrOverlay } from './Overlays';
 import { SoundGate } from './SoundGate';
 import { Stage } from './Stage';
+import { IntroScene } from './scenes/IntroScene';
 import { LobbyScene } from './scenes/LobbyScene';
+import { R1Scene } from './scenes/R1Scene';
+import { ResultsScene } from './scenes/ResultsScene';
+import { TiebreakScene } from './scenes/TiebreakScene';
 import { TitleScene } from './scenes/TitleScene';
 import './dashboard.css';
 
-/** Which scene to show; the key drives the animated transition. */
+/** Which scene to show; the key drives the animated transition between scenes. */
 function sceneKey(state: PublicState | null): string {
   if (!state) return 'title';
   if (state.display.holding) return 'holding';
-  return state.phase;
+  switch (state.phase) {
+    case 'R1_QUESTION':
+    case 'R1_REVEAL':
+      return `r1-${state.r1?.index}`;
+    case 'TIEBREAK_QUESTION':
+    case 'TIEBREAK_REVEAL':
+      return `tb-${state.tiebreak?.question?.id}`;
+    case 'R1_RESULTS':
+    case 'R2_RESULTS':
+    case 'R3_RESULTS':
+      return `results-${state.results?.round}`;
+    default:
+      return state.phase;
+  }
 }
 
-function Scene({ state }: { state: PublicState | null }) {
+function Scene({ state }: { state: PublicState }) {
   const lang = useLang();
-  if (!state || state.display.holding) {
-    const title = state?.title[lang];
-    const other = state?.title[lang === 'hy' ? 'en' : 'hy'];
-    return <TitleScene title={title ?? ''} {...(other ? { subtitle: other } : {})} />;
-  }
+  const other = lang === 'hy' ? 'en' : 'hy';
+  if (state.display.holding) return <TitleScene title={state.title[lang]} subtitle={state.title[other]} />;
   switch (state.phase) {
     case 'LOBBY':
       return <LobbyScene state={state} />;
+    case 'R1_INTRO':
+    case 'DECIPHER_INTRO':
+    case 'R2_INTRO':
+    case 'R3_INTRO':
+      return <IntroScene state={state} />;
+    case 'R1_QUESTION':
+    case 'R1_REVEAL':
+      return <R1Scene state={state} />;
+    case 'R1_RESULTS':
+    case 'R2_RESULTS':
+    case 'R3_RESULTS':
+      return <ResultsScene state={state} />;
+    case 'TIEBREAK_INTRO':
+    case 'TIEBREAK_QUESTION':
+    case 'TIEBREAK_REVEAL':
+      return <TiebreakScene state={state} />;
     default:
-      return <TitleScene title={state.title[lang]} subtitle={state.title[lang === 'hy' ? 'en' : 'hy']} />;
+      return <TitleScene title={state.title[lang]} subtitle={state.title[other]} />;
   }
 }
 
@@ -58,23 +89,22 @@ export default function Dashboard() {
   const language = state?.display.language ?? 'hy';
   useEffect(() => setLanguage(language), [language]);
 
-  const key = sceneKey(state);
-  const fallbackTitle = t('common.appTitle');
-
   return (
     <Stage>
       <AnimatePresence mode="wait">
         <motion.div
-          key={key}
+          key={sceneKey(state)}
           className="absolute inset-0"
           initial={{ opacity: 0, scale: 1.04, filter: 'blur(10px)' }}
           animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
           exit={{ opacity: 0, scale: 0.97, filter: 'blur(10px)' }}
-          transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+          transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
         >
-          {state ? <Scene state={state} /> : <TitleScene title={fallbackTitle} />}
+          {state ? <Scene state={state} /> : <TitleScene title={t('common.appTitle')} />}
         </motion.div>
       </AnimatePresence>
+      {state && <QrOverlay state={state} />}
+      {state && <LeaderboardOverlay state={state} />}
       <AnimatePresence>{!soundEnabled && <SoundGate onEnable={() => setSoundEnabled(true)} />}</AnimatePresence>
     </Stage>
   );

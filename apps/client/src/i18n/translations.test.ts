@@ -64,6 +64,39 @@ describe('translations.json', () => {
   });
 });
 
+describe('server and engine messages', () => {
+  it('has a translation for every key the server or engine can send', () => {
+    const repo = join(import.meta.dirname, '..', '..', '..', '..');
+    const roots = [join(repo, 'packages', 'shared', 'src'), join(repo, 'apps', 'server', 'src')];
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) walk(p);
+        else if (/\.ts$/.test(name) && !/\.test\.ts$/.test(name)) files.push(p);
+      }
+    };
+    roots.forEach(walk);
+    const keys = new Set(hy.map((k) => k.replace(/_(one|other)$/, '')));
+    const missing = new Set<string>();
+    for (const file of files) {
+      const src = readFileSync(file, 'utf8');
+      for (const m of src.matchAll(/['"`]((?:errors|admin\.(?:warn|notice|import))\.[A-Za-z0-9_.]+)['"`]/g)) {
+        if (!keys.has(m[1]!)) missing.add(m[1]!);
+      }
+      if (file.endsWith('primary.ts')) {
+        for (const m of src.matchAll(/\bp\('(\w+)'/g)) if (!keys.has(`admin.primary.${m[1]}`)) missing.add(`admin.primary.${m[1]}`);
+      }
+    }
+    expect([...missing]).toEqual([]);
+  });
+
+  it('has a label for every game phase', () => {
+    const phases = ['LOBBY', 'R1_INTRO', 'R1_QUESTION', 'R1_REVEAL', 'R1_RESULTS', 'TIEBREAK_INTRO', 'TIEBREAK_QUESTION', 'TIEBREAK_REVEAL', 'DECIPHER_INTRO', 'DECIPHER', 'DECIPHER_RESULTS', 'R2_INTRO', 'R2_TOPIC_PICK', 'R2_TURN', 'R2_TURN_END', 'R2_RESULTS', 'R3_INTRO', 'R3_PICK', 'R3_QUESTION', 'R3_RESULT', 'R3_SCOREBOARD', 'R3_RESULTS', 'WINNER', 'ABORTED'];
+    for (const p of phases) expect(hy, p).toContain(`rounds.${p}`);
+  });
+});
+
 describe('Armenian plurals', () => {
   it('uses the categories Intl reports for hy', () => {
     const rules = new Intl.PluralRules('hy');

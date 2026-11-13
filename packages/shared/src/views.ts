@@ -156,7 +156,17 @@ export interface PublicState {
   r2: PublicR2 | null;
   r3: PublicR3 | null;
   standings: string[] | null;
-  counts: { r1Questions: number; r1Advance: number; r2Advance: number; r3TurnsPerPlayer: number; r2Circles: number };
+  counts: {
+    r1Questions: number;
+    r1Advance: number;
+    r2Advance: number;
+    r2TurnSec: number;
+    r2Circles: number;
+    r3TurnsPerPlayer: number;
+    r3LineLength: number;
+    r3LineBonus: number;
+    maxPlayers: number;
+  };
 }
 
 export type DashboardState = PublicState;
