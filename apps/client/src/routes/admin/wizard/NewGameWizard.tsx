@@ -21,6 +21,7 @@ import { LanguageToggle } from '@/components/game/LanguageToggle';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { tMessage } from '@/i18n';
 import { ApiError, api } from '@/lib/api';
@@ -65,6 +66,7 @@ export function NewGameWizard() {
   const [shortages, setShortages] = useState<Shortage[]>([]);
   const [language, setLanguage] = useState<Lang>('hy');
   const [busy, setBusy] = useState(false);
+  const [editingCell, setEditingCell] = useState<number | null>(null);
 
   const qById = useMemo(() => new Map((questions.data ?? []).map((q) => [q.id, q])), [questions.data]);
   const topicById = useMemo(() => new Map((topics.data ?? []).map((tp) => [tp.id, tp])), [topics.data]);
@@ -299,22 +301,39 @@ export function NewGameWizard() {
                   const cell = cells[r * settings.r3GridSize + c];
                   const q = cell?.questionId ? qById.get(cell.questionId) : undefined;
                   return (
-                    <div
+                    <button
                       key={c}
+                      type="button"
+                      disabled={!cell}
+                      onClick={() => setEditingCell(r * settings.r3GridSize + c)}
                       title={q ? loc(q, 'text', lang) : t('admin.wizard.emptyCell')}
                       className={cn(
-                        'flex h-14 w-20 flex-none flex-col items-center justify-center rounded-lg text-xs',
+                        'flex h-14 w-20 flex-none flex-col items-center justify-center rounded-lg text-xs hover:ring-2 hover:ring-primary',
                         cell ? POINT_COLORS[cell.points] : 'bg-secondary/40',
                         cell && !q && 'ring-2 ring-destructive',
                       )}
                     >
                       <span className="text-lg font-black">{cell?.points ?? '·'}</span>
                       {cell && !q && <span className="text-[10px] text-destructive">{t('admin.wizard.emptyCell')}</span>}
-                    </div>
+                    </button>
                   );
                 })}
               </div>
             ))}
+            {cells.length > 0 && <p className="text-xs text-muted-foreground">{t('admin.grid.clickCell')}</p>}
+            {editingCell !== null && cells[editingCell] && (
+              <GridCellDialog
+                index={editingCell}
+                size={settings.r3GridSize}
+                cells={cells}
+                topicId={rows[Math.floor(editingCell / settings.r3GridSize)]!}
+                topicName={topicName}
+                questions={questions.data ?? []}
+                exclude={r1}
+                onChange={setCells}
+                onClose={() => setEditingCell(null)}
+              />
+            )}
           </CardContent>
         </Card>
       )}
@@ -435,6 +454,100 @@ function R1Step({
         })}
       </CardContent>
     </Card>
+  );
+}
+
+/** Swap a grid cell's question, or trade places with another cell in the same row. */
+function GridCellDialog({
+  index,
+  size,
+  cells,
+  topicId,
+  topicName,
+  questions,
+  exclude,
+  onChange,
+  onClose,
+}: {
+  index: number;
+  size: number;
+  cells: GridCell[];
+  topicId: string;
+  topicName: (id: string | null) => string;
+  questions: Question[];
+  exclude: string[];
+  onChange: (cells: GridCell[]) => void;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const cell = cells[index]!;
+  const row = Math.floor(index / size);
+  const current = questions.find((q) => q.id === cell.questionId);
+  const used = new Set([...cells.map((c) => c.questionId), ...exclude]);
+  const candidates = questions
+    .filter((q) => q.rounds.includes('r3') && q.topicId === topicId && q.points === cell.points && !used.has(q.id))
+    .sort((a, b) => a.timesUsed - b.timesUsed);
+  const setCell = (patch: Partial<GridCell>) => onChange(cells.map((c, i) => (i === index ? { ...c, ...patch } : c)));
+  const swapWith = (other: number) => {
+    const next = [...cells];
+    [next[index], next[other]] = [next[other]!, next[index]!];
+    onChange(next);
+    onClose();
+  };
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>
+            {t('admin.grid.cellTitle', { row: row + 1, col: (index % size) + 1 })} · {topicName(topicId)} · {t('admin.grid.points', { count: cell.points })}
+          </DialogTitle>
+        </DialogHeader>
+        {current ? (
+          <div className="rounded-lg bg-secondary px-3 py-2">
+            <div className="font-medium">{loc(current, 'text', lang)}</div>
+            <div className="text-sm text-success">{loc(current, 'answer', lang)}</div>
+          </div>
+        ) : (
+          <p className="text-destructive">{t('admin.wizard.emptyCell')}</p>
+        )}
+        <div className="space-y-2">
+          <div className="text-sm font-semibold">{t('admin.grid.swapWith')}</div>
+          <div className="flex flex-wrap gap-2">
+            {Array.from({ length: size }, (_, c) => row * size + c)
+              .filter((i) => i !== index)
+              .map((i) => (
+                <Button key={i} variant="outline" className={cn('min-h-11 min-w-14', POINT_COLORS[cells[i]!.points])} onClick={() => swapWith(i)}>
+                  {(i % size) + 1}: {cells[i]!.points}
+                </Button>
+              ))}
+          </div>
+        </div>
+        <div className="space-y-2">
+          <div className="text-sm font-semibold">{t('admin.grid.swapQuestion')}</div>
+          {candidates.length === 0 && <p className="text-sm text-muted-foreground">{t('admin.grid.noCandidates')}</p>}
+          <div className="max-h-72 space-y-1 overflow-y-auto">
+            {candidates.map((q) => (
+              <button
+                key={q.id}
+                type="button"
+                onClick={() => {
+                  setCell({ questionId: q.id });
+                  onClose();
+                }}
+                className="flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-left hover:bg-accent"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate">{loc(q, 'text', lang)}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{loc(q, 'answer', lang)}</span>
+                </span>
+                <Badge variant="outline">{t('admin.bank.col.used')} {q.timesUsed}</Badge>
+              </button>
+            ))}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 

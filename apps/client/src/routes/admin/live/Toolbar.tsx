@@ -12,7 +12,7 @@ import { useAdminAction } from '../useAction';
 
 function Toggle({ on, onClick, icon: Icon, label }: { on: boolean; onClick: () => void; icon: typeof QrCode; label: string }) {
   return (
-    <Button variant={on ? 'default' : 'outline'} className="min-h-11" onClick={onClick} aria-pressed={on}>
+    <Button variant={on ? 'default' : 'outline'} className="min-h-11" onClick={onClick} aria-pressed={on} aria-label={label} title={label}>
       <Icon />
       <span className="hidden md:inline">{label}</span>
     </Button>
@@ -26,7 +26,7 @@ function SoundMenu({ admin }: { admin: AdminState }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="min-h-11">
+        <Button variant="outline" className="min-h-11" aria-label={t('admin.toolbar.sound')}>
           {v.muted ? <VolumeX /> : <Volume2 />}
           <span className="hidden md:inline">{t('admin.toolbar.sound')}</span>
         </Button>
@@ -64,14 +64,14 @@ export function Toolbar({ admin }: { admin: AdminState }) {
       <SoundMenu admin={admin} />
       <div className="flex-1" />
       {canSkip && (
-        <Button variant="outline" className="min-h-11" onClick={() => void run({ type: 'skipQuestion' })}>
+        <Button variant="outline" className="min-h-11" aria-label={t('admin.toolbar.skipQuestion')} onClick={() => void run({ type: 'skipQuestion' })}>
           <SkipForward />
           <span className="hidden md:inline">{t('admin.toolbar.skipQuestion')}</span>
         </Button>
       )}
       {canEnd && (
         <Confirm title={t('admin.toolbar.endRoundConfirm')} onConfirm={() => run({ type: 'endRoundEarly' })}>
-          <Button variant="outline" className="min-h-11">
+          <Button variant="outline" className="min-h-11" aria-label={t('admin.toolbar.endRoundEarly')}>
             <FastForward />
             <span className="hidden md:inline">{t('admin.toolbar.endRoundEarly')}</span>
           </Button>
@@ -79,7 +79,7 @@ export function Toolbar({ admin }: { admin: AdminState }) {
       )}
       {!ended && (
         <Confirm title={t('admin.toolbar.abortConfirm')} onConfirm={() => run({ type: 'abort' })}>
-          <Button variant="outline" className={cn('min-h-11 text-destructive')}>
+          <Button variant="outline" className={cn('min-h-11 text-destructive')} aria-label={t('admin.toolbar.abort')}>
             <Ban />
             <span className="hidden md:inline">{t('admin.toolbar.abort')}</span>
           </Button>

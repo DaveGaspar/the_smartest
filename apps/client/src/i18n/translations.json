@@ -91,6 +91,19 @@
         "correctCount_one": "{{count}} ճիշտ պատասխան",
         "correctCount_other": "{{count}} ճիշտ պատասխան",
         "turnOver": "Հերթն ավարտվեց"
+      },
+      "r3": {
+        "turn": "Հերթ {{n}}/{{total}}",
+        "picking": "{{name}}-ն ընտրում է",
+        "captured": "Վանդակը գրավված է",
+        "missed": "Սխալ պատասխան",
+        "answer": "Պատասխան՝ {{answer}}",
+        "lineBonus": "Գծի բոնուս +{{points}}",
+        "scores": "Եզրափակիչի միավորներ"
+      },
+      "winner": {
+        "title": "Հաղթող",
+        "standings": "Վերջնական արդյունքներ"
       }
     },
     "admin": {
@@ -452,6 +465,24 @@
         "shortcuts": "Ստեղներ՝ → կամ J՝ ճիշտ, ← կամ K՝ սխալ, ↓ կամ L՝ պաս",
         "readyHint": "Սեղմի՛ր «Սկսել»՝ ժամաչափը միացնելու համար",
         "marks": "Նշումներ"
+      },
+      "r3": {
+        "pickFor": "Ընտրել {{name}}-ի փոխարեն",
+        "turn": "Հերթ {{n}}/{{total}}",
+        "correct": "Ճիշտ է",
+        "wrong": "Սխալ է",
+        "undo": "Չեղարկել վերջին նշումը",
+        "cellInfo": "{{topic}} · {{points}} միավոր",
+        "deadCell": "Հարցեր չեն մնացել",
+        "bonus": "Գծի բոնուս՝ {{name}}"
+      },
+      "grid": {
+        "cellTitle": "Վանդակ՝ տող {{row}}, սյուն {{col}}",
+        "swapQuestion": "Փոխել հարցը",
+        "swapWith": "Տեղերով փոխել այս տողի վանդակի հետ",
+        "noCandidates": "Այս թեմայում և միավորով այլ հարցեր չկան",
+        "points": "{{count}} միավոր",
+        "clickCell": "Սեղմի՛ր վանդակի վրա՝ հարցը փոխելու կամ տեղափոխելու համար։"
       }
     },
     "player": {
@@ -505,7 +536,18 @@
         "yourScore": "Քո միավորները՝ {{count}}",
         "turnOver": "Հերթդ ավարտվեց",
         "waitStart": "Վարողը շուտով կսկսի"
-      }
+      },
+      "r3": {
+        "pickCell": "Ընտրի՛ր վանդակ",
+        "picking": "{{name}}-ն ընտրում է վանդակ",
+        "yourColor": "Քո գույնը",
+        "answering": "Պատասխանում է {{name}}-ն",
+        "youreOn": "Պատասխանի՛ր բարձրաձայն",
+        "points_one": "{{count}} միավոր",
+        "points_other": "{{count}} միավոր"
+      },
+      "winner": "Դու հաղթեցիր",
+      "thanks": "Շնորհակալություն խաղի համար"
     },
     "rounds": {
       "LOBBY": "Սպասասրահ",
@@ -731,6 +773,19 @@
         "correctCount_one": "{{count}} correct answer",
         "correctCount_other": "{{count}} correct answers",
         "turnOver": "Turn over"
+      },
+      "r3": {
+        "turn": "Turn {{n}}/{{total}}",
+        "picking": "{{name}} is picking",
+        "captured": "Cell captured",
+        "missed": "Wrong answer",
+        "answer": "Answer: {{answer}}",
+        "lineBonus": "Line bonus +{{points}}",
+        "scores": "Final scores"
+      },
+      "winner": {
+        "title": "Winner",
+        "standings": "Final standings"
       }
     },
     "admin": {
@@ -1092,6 +1147,24 @@
         "shortcuts": "Keys: → or J correct, ← or K wrong, ↓ or L pass",
         "readyHint": "Press Start to begin the timer",
         "marks": "Marks"
+      },
+      "r3": {
+        "pickFor": "Pick for {{name}}",
+        "turn": "Turn {{n}}/{{total}}",
+        "correct": "Correct",
+        "wrong": "Wrong",
+        "undo": "Undo last mark",
+        "cellInfo": "{{topic}} · {{points}} points",
+        "deadCell": "No questions left",
+        "bonus": "Line bonus: {{name}}"
+      },
+      "grid": {
+        "cellTitle": "Cell: row {{row}}, column {{col}}",
+        "swapQuestion": "Swap the question",
+        "swapWith": "Swap places with a cell in this row",
+        "noCandidates": "No other questions with this topic and points",
+        "points": "{{count}} points",
+        "clickCell": "Click a cell to swap its question or move it."
       }
     },
     "player": {
@@ -1145,7 +1218,18 @@
         "yourScore": "Your score: {{count}}",
         "turnOver": "Your turn is over",
         "waitStart": "The host will start soon"
-      }
+      },
+      "r3": {
+        "pickCell": "Pick a cell",
+        "picking": "{{name}} is picking a cell",
+        "yourColor": "Your colour",
+        "answering": "{{name}} is answering",
+        "youreOn": "Answer out loud",
+        "points_one": "{{count}} point",
+        "points_other": "{{count}} points"
+      },
+      "winner": "You won!",
+      "thanks": "Thanks for playing"
     },
     "rounds": {
       "LOBBY": "Lobby",

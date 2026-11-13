@@ -13,6 +13,7 @@ import { TimerPill } from '@/components/game/Timer';
 import { DecipherScreen } from './screens/DecipherScreen';
 import { R1Screen } from './screens/R1Screen';
 import { R2Screen } from './screens/R2Screen';
+import { R3Screen } from './screens/R3Screen';
 import { TiebreakScreen } from './screens/TiebreakScreen';
 import { MiniLeaderboard, ResultsScreen, SpectatorScreen, WatchScreen } from './screens/WatchScreens';
 
@@ -93,6 +94,11 @@ function Screen({ state, onJoined }: { state: PlayerState | null; onJoined: (r: 
     case 'R2_TURN':
     case 'R2_TURN_END':
       return state.r2 ? <R2Screen state={state} /> : <WatchScreen state={state} />;
+    case 'R3_PICK':
+    case 'R3_QUESTION':
+    case 'R3_RESULT':
+    case 'R3_SCOREBOARD':
+      return state.r3 ? <R3Screen state={state} /> : <WatchScreen state={state} />;
     default:
       return <WatchScreen state={state} />;
   }

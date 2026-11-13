@@ -14,6 +14,7 @@ import { IntroScene } from './scenes/IntroScene';
 import { LobbyScene } from './scenes/LobbyScene';
 import { R1Scene } from './scenes/R1Scene';
 import { R2Scene } from './scenes/R2Scene';
+import { R3Scene } from './scenes/R3Scene';
 import { DecipherScene } from './scenes/DecipherScene';
 import { ResultsScene } from './scenes/ResultsScene';
 import { TiebreakScene } from './scenes/TiebreakScene';
@@ -41,6 +42,10 @@ function sceneKey(state: PublicState | null): string {
     case 'R2_TURN':
     case 'R2_TURN_END':
       return `r2-turn-${state.r2?.turn?.playerId}-${state.r2?.circle}`;
+    case 'R3_PICK':
+    case 'R3_QUESTION':
+    case 'R3_RESULT':
+      return 'r3-board';
     default:
       return state.phase;
   }
@@ -72,6 +77,11 @@ function Scene({ state }: { state: PublicState }) {
     case 'R2_TURN':
     case 'R2_TURN_END':
       return <R2Scene state={state} />;
+    case 'R3_PICK':
+    case 'R3_QUESTION':
+    case 'R3_RESULT':
+    case 'R3_SCOREBOARD':
+      return <R3Scene state={state} />;
     case 'TIEBREAK_INTRO':
     case 'TIEBREAK_QUESTION':
     case 'TIEBREAK_REVEAL':
