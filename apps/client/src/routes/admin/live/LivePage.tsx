@@ -12,6 +12,7 @@ import { useAdminStore } from '@/store/surface';
 import { useAdminAction } from '../useAction';
 import { LiveHeader } from './LiveHeader';
 import { DecipherPanel } from './DecipherPanel';
+import { R2Panel } from './R2Panel';
 import { EndPanel, IntroPanel, LobbyPanel, R1Panel, ResultsPanel, TiebreakPanel } from './panels';
 import { PrimaryButton } from './PrimaryButton';
 import { Scoreboard } from './Scoreboard';
@@ -61,6 +62,7 @@ function PhasePanel({ admin }: { admin: AdminState }) {
   if (p.endsWith('_RESULTS') && p !== 'DECIPHER_RESULTS') return <ResultsPanel admin={admin} />;
   if (p.startsWith('TIEBREAK')) return <TiebreakPanel admin={admin} />;
   if (p.startsWith('DECIPHER')) return <DecipherPanel admin={admin} />;
+  if (p.startsWith('R2_')) return <R2Panel admin={admin} />;
   if (p === 'WINNER' || p === 'ABORTED') return <EndPanel admin={admin} />;
   return <IntroPanel admin={admin} />;
 }

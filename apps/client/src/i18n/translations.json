@@ -83,6 +83,14 @@
         "theWord": "Բառը",
         "order": "Հերթականություն հաջորդ փուլերի համար",
         "skipped": "Գաղտնագիրը բաց թողնվեց. հերթականությունը որոշում է 1-ին փուլը"
+      },
+      "r2": {
+        "circle": "Շրջան {{n}}/{{total}}",
+        "choosing": "{{name}}-ն ընտրում է թեման",
+        "getReady": "Պատրաստվի՛ր",
+        "correctCount_one": "{{count}} ճիշտ պատասխան",
+        "correctCount_other": "{{count}} ճիշտ պատասխան",
+        "turnOver": "Հերթն ավարտվեց"
       }
     },
     "admin": {
@@ -426,6 +434,24 @@
         "skipConfirm": "Բաց թողնե՞լ գաղտնագիրը։ Հերթականությունը կորոշի 1-ին փուլի դասակարգումը։",
         "noWord": "Գաղտնագրի բառ ընտրված չէ։ Բաց թողի՛ր այս փուլը։",
         "languageNote": "Գաղտնագիրը կօգտագործի էկրանի ներկայիս լեզուն։"
+      },
+      "r2": {
+        "pickFor": "Ընտրել {{name}}-ի փոխարեն",
+        "player": "Խաղացող",
+        "topic": "Թեմա",
+        "correct": "Ճիշտ է (+1)",
+        "wrong": "Սխալ է",
+        "pass": "Պաս",
+        "undo": "Չեղարկել վերջին նշումը",
+        "turnScore": "Հերթի միավորներ՝ {{count}}",
+        "left": "Թեմայում մնաց՝ {{count}}",
+        "judge": "Վերջին պատասխանը ճի՞շտ էր",
+        "judgeYes": "Այո, ճիշտ է",
+        "judgeNo": "Ոչ",
+        "noQuestions": "Այս թեմայում հարցեր չեն մնացել",
+        "shortcuts": "Ստեղներ՝ → կամ J՝ ճիշտ, ← կամ K՝ սխալ, ↓ կամ L՝ պաս",
+        "readyHint": "Սեղմի՛ր «Սկսել»՝ ժամաչափը միացնելու համար",
+        "marks": "Նշումներ"
       }
     },
     "player": {
@@ -469,6 +495,16 @@
         "rank": "Դու {{rank}}-րդն ես",
         "notSolved": "Չհասցրիր վերծանել",
         "waitStart": "Պատրաստվի՛ր վերծանել"
+      },
+      "r2": {
+        "pickTopic": "Ընտրի՛ր թեմա",
+        "choosing": "{{name}}-ն ընտրում է թեման",
+        "youreOn": "Քո հերթն է",
+        "answerAloud": "Պատասխանի՛ր բարձրաձայն",
+        "playing": "Խաղում է {{name}}-ն",
+        "yourScore": "Քո միավորները՝ {{count}}",
+        "turnOver": "Հերթդ ավարտվեց",
+        "waitStart": "Վարողը շուտով կսկսի"
       }
     },
     "rounds": {
@@ -687,6 +723,14 @@
         "theWord": "The word",
         "order": "Order for the next rounds",
         "skipped": "The Decipherer was skipped: round 1 sets the order"
+      },
+      "r2": {
+        "circle": "Circle {{n}}/{{total}}",
+        "choosing": "{{name}} is choosing a topic",
+        "getReady": "Get ready",
+        "correctCount_one": "{{count}} correct answer",
+        "correctCount_other": "{{count}} correct answers",
+        "turnOver": "Turn over"
       }
     },
     "admin": {
@@ -1030,6 +1074,24 @@
         "skipConfirm": "Skip the Decipherer? The round 1 ranking will set the order.",
         "noWord": "No decipher word chosen. Skip this round.",
         "languageNote": "The puzzle uses the dashboard's current language."
+      },
+      "r2": {
+        "pickFor": "Pick for {{name}}",
+        "player": "Player",
+        "topic": "Topic",
+        "correct": "Correct (+1)",
+        "wrong": "Wrong",
+        "pass": "Pass",
+        "undo": "Undo last mark",
+        "turnScore": "Turn score: {{count}}",
+        "left": "Left in topic: {{count}}",
+        "judge": "Was the last answer correct?",
+        "judgeYes": "Yes, correct",
+        "judgeNo": "No",
+        "noQuestions": "No questions left in this topic",
+        "shortcuts": "Keys: → or J correct, ← or K wrong, ↓ or L pass",
+        "readyHint": "Press Start to begin the timer",
+        "marks": "Marks"
       }
     },
     "player": {
@@ -1073,6 +1135,16 @@
         "rank": "You're number {{rank}}",
         "notSolved": "You didn't solve it in time",
         "waitStart": "Get ready to decode"
+      },
+      "r2": {
+        "pickTopic": "Pick a topic",
+        "choosing": "{{name}} is choosing a topic",
+        "youreOn": "You're on!",
+        "answerAloud": "Answer out loud",
+        "playing": "{{name}} is playing",
+        "yourScore": "Your score: {{count}}",
+        "turnOver": "Your turn is over",
+        "waitStart": "The host will start soon"
       }
     },
     "rounds": {

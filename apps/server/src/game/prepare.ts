@@ -220,7 +220,8 @@ export function autoSetup(repo: Repo, settings: GameSettings): GameSetup {
   const r3Topics = topicsByAvailability(repo, 'r3');
   const rows = r3Topics.length ? Array.from({ length: size }, (_, i) => r3Topics[i % r3Topics.length]!) : [];
   const grid = rows.length ? buildGrid(repo, rows, size, undefined, r1QuestionIds) : { cells: [] };
-  const r2Topics = shuffle(topicsByAvailability(repo, 'r2').slice(0, settings.r2TopicsPerCircle * settings.r2Circles), Math.random);
+  // Best-stocked topics first, so the first circles get the topics with the most questions.
+  const r2Topics = topicsByAvailability(repo, 'r2').slice(0, settings.r2TopicsPerCircle * settings.r2Circles);
   const r2Circles = Array.from({ length: settings.r2Circles }, (_, c) =>
     r2Topics.slice(c * settings.r2TopicsPerCircle, (c + 1) * settings.r2TopicsPerCircle),
   ).filter((c) => c.length > 0);
