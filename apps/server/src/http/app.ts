@@ -24,9 +24,6 @@ export function createApp(svc: Services) {
   app.use('/api/settings', settingsRouter(svc));
   app.use('/api/io', importExportRouter(svc));
   app.use('/api', contentRouter(svc));
-  app.get('/api/info', (_req, res) => {
-    res.json({ hasGame: svc.game.state !== null, lanHosts: svc.game.runtime().lanHosts });
-  });
 
   // Uploaded media: never executable (SVG scripts etc.).
   app.use(
@@ -47,7 +44,7 @@ export function createApp(svc: Services) {
   if (!IS_DEV && existsSync(CLIENT_DIST)) {
     app.use(express.static(CLIENT_DIST, { index: false, maxAge: '1h' }));
     app.use((req, res, next) => {
-      if (req.method !== 'GET' || !req.accepts('html')) return next();
+      if ((req.method !== 'GET' && req.method !== 'HEAD') || !req.accepts('html')) return next();
       res.sendFile(join(CLIENT_DIST, 'index.html'));
     });
   }

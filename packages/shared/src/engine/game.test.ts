@@ -149,6 +149,29 @@ describe('full game', () => {
   });
 });
 
+describe('question audio', () => {
+  it('holds the timer until the dashboard reports the clip ended', () => {
+    const prep = prepareTestGame({ r1Count: 2 });
+    const first = prep.r1QuestionIds[0]!;
+    prep.content.questions[first] = { ...prep.content.questions[first]!, audioPath: 'clip.mp3', timerStartsAfterAudio: true };
+    const d = new Driver(prep);
+    d.join('a', 'b');
+    d.next();
+    d.next();
+    expect(d.state.audio).toMatchObject({ questionId: first, playing: true });
+    expect(d.state.timer).toMatchObject({ running: false, waitingForAudio: true });
+    // A stale "ended" from an earlier play is ignored.
+    d.do({ type: 'audioEnded', seq: d.state.audio.restartSeq - 1 });
+    expect(d.state.timer!.running).toBe(false);
+    d.do({ type: 'audioEnded', seq: d.state.audio.restartSeq });
+    expect(d.state.timer).toMatchObject({ running: true, waitingForAudio: false });
+    expect(d.state.audio.playing).toBe(false);
+    // Revealing stops the audio.
+    d.next();
+    expect(d.state.audio.questionId).toBeNull();
+  });
+});
+
 describe('snapshot and restore', () => {
   it('survives a JSON round trip and pauses running timers on restore', () => {
     const d = new Driver(prepareTestGame());

@@ -2,6 +2,7 @@ import type { Question, RoundTag } from '@smartest/shared';
 import { Copy, ImageIcon, Music, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { Confirm } from '@/components/admin/ConfirmButton';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -146,7 +147,6 @@ export function QuestionsPage() {
             if (r) {
               reloadAll();
               setSelected(new Set());
-              const { toast } = await import('sonner');
               toast.success(t('admin.bank.deleteDemoDone', r));
             }
           }}
