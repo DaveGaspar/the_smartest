@@ -4,7 +4,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { useTranslation } from 'react-i18next';
 import { joinUrlFor, useLang } from '@/lib/hooks';
 
-export function JoinPanel({ state, size = 440 }: { state: PublicState; size?: number }) {
+export function JoinPanel({ state, size = 380 }: { state: PublicState; size?: number }) {
   const { t } = useTranslation();
   const lang = useLang();
   const url = joinUrlFor(state.joinHost);

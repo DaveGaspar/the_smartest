@@ -25,7 +25,8 @@
     "db:generate": "npm run db:generate -w @smartest/server",
     "seed": "npm run seed -w @smartest/server",
     "bots": "tsx scripts/bots.ts",
-    "hooks": "git config core.hooksPath .githooks"
+    "hooks": "git config core.hooksPath .githooks",
+    "screenshots": "tsx scripts/screenshots.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -36,6 +37,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.14.0",
+    "playwright-core": "^1.65.1",
     "socket.io-client": "^4.8.4",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
