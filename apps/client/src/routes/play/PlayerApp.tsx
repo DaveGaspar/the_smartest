@@ -10,6 +10,7 @@ import { useConnection } from '@/store/connection';
 import { setActiveSocket, usePlayerStore } from '@/store/surface';
 import { JoinScreen } from './JoinScreen';
 import { TimerPill } from '@/components/game/Timer';
+import { DecipherScreen } from './screens/DecipherScreen';
 import { R1Screen } from './screens/R1Screen';
 import { TiebreakScreen } from './screens/TiebreakScreen';
 import { MiniLeaderboard, ResultsScreen, SpectatorScreen, WatchScreen } from './screens/WatchScreens';
@@ -83,6 +84,10 @@ function Screen({ state, onJoined }: { state: PlayerState | null; onJoined: (r: 
     case 'R1_QUESTION':
     case 'R1_REVEAL':
       return state.r1?.question ? <R1Screen state={state} /> : <WatchScreen state={state} />;
+    case 'DECIPHER_INTRO':
+    case 'DECIPHER':
+    case 'DECIPHER_RESULTS':
+      return state.decipher ? <DecipherScreen state={state} /> : <WatchScreen state={state} />;
     default:
       return <WatchScreen state={state} />;
   }

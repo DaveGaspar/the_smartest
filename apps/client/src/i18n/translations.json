@@ -46,7 +46,8 @@
       "placeFirst": "1-ին տեղ",
       "start": "Սկսել",
       "random": "Պատահական",
-      "total": "Ընդամենը"
+      "total": "Ընդամենը",
+      "secondsValue": "{{value}} վ"
     },
     "dashboard": {
       "joinTitle": "Միացի՛ր խաղին",
@@ -72,7 +73,17 @@
       "noAnswer": "Պատասխան չկա",
       "nobodyCorrect": "Ոչ ոք ճիշտ չպատասխանեց",
       "goesThrough": "Անցնում է",
-      "out": "Դուրս է"
+      "out": "Դուրս է",
+      "decipher": {
+        "code": "Կոդ",
+        "hint": "Հուշում՝ {{hint}}",
+        "solvers": "Վերծանեցին",
+        "nobodyYet": "Դեռ ոչ ոք չի վերծանել",
+        "notSolved": "Չվերծանեցին",
+        "theWord": "Բառը",
+        "order": "Հերթականություն հաջորդ փուլերի համար",
+        "skipped": "Գաղտնագիրը բաց թողնվեց. հերթականությունը որոշում է 1-ին փուլը"
+      }
     },
     "admin": {
       "loginTitle": "Վարողի մուտք",
@@ -404,6 +415,17 @@
         "none": "Ավարտված խաղեր դեռ չկան",
         "finished": "Ավարտված",
         "aborted": "Ընդհատված"
+      },
+      "decipherLive": {
+        "word": "Բառ",
+        "language": "Լեզու",
+        "code": "Կոդ",
+        "attempts": "Փորձեր՝ {{count}}",
+        "solvedIn": "Վերծանեց {{value}} վ-ում",
+        "skip": "Բաց թողնել գաղտնագիրը",
+        "skipConfirm": "Բաց թողնե՞լ գաղտնագիրը։ Հերթականությունը կորոշի 1-ին փուլի դասակարգումը։",
+        "noWord": "Գաղտնագրի բառ ընտրված չէ։ Բաց թողի՛ր այս փուլը։",
+        "languageNote": "Գաղտնագիրը կօգտագործի էկրանի ներկայիս լեզուն։"
       }
     },
     "player": {
@@ -436,7 +458,18 @@
       "timesUp": "Ժամանակը սպառվեց",
       "getReady": "Պատրաստվի՛ր",
       "leaderboard": "Մրցաշարային աղյուսակ",
-      "phaseNow": "Հիմա՝ {{phase}}"
+      "phaseNow": "Հիմա՝ {{phase}}",
+      "decipher": {
+        "title": "Վերծանի՛ր բառը",
+        "backspace": "Ջնջել տառը",
+        "clear": "Մաքրել",
+        "submit": "Ստուգել",
+        "wrong": "Սխալ է, փորձի՛ր նորից",
+        "solved": "Վերծանեցիր",
+        "rank": "Դու {{rank}}-րդն ես",
+        "notSolved": "Չհասցրիր վերծանել",
+        "waitStart": "Պատրաստվի՛ր վերծանել"
+      }
     },
     "rounds": {
       "LOBBY": "Սպասասրահ",
@@ -617,7 +650,8 @@
       "placeFirst": "1st place",
       "start": "Start",
       "random": "Random",
-      "total": "Total"
+      "total": "Total",
+      "secondsValue": "{{value}} s"
     },
     "dashboard": {
       "joinTitle": "Join the game",
@@ -643,7 +677,17 @@
       "noAnswer": "No answer",
       "nobodyCorrect": "Nobody got it right",
       "goesThrough": "Through",
-      "out": "Out"
+      "out": "Out",
+      "decipher": {
+        "code": "Code",
+        "hint": "Hint: {{hint}}",
+        "solvers": "Solved",
+        "nobodyYet": "Nobody has solved it yet",
+        "notSolved": "Didn't solve it",
+        "theWord": "The word",
+        "order": "Order for the next rounds",
+        "skipped": "The Decipherer was skipped: round 1 sets the order"
+      }
     },
     "admin": {
       "loginTitle": "Host login",
@@ -975,6 +1019,17 @@
         "none": "No finished games yet",
         "finished": "Finished",
         "aborted": "Aborted"
+      },
+      "decipherLive": {
+        "word": "Word",
+        "language": "Language",
+        "code": "Code",
+        "attempts": "Attempts: {{count}}",
+        "solvedIn": "Solved in {{value}} s",
+        "skip": "Skip the Decipherer",
+        "skipConfirm": "Skip the Decipherer? The round 1 ranking will set the order.",
+        "noWord": "No decipher word chosen. Skip this round.",
+        "languageNote": "The puzzle uses the dashboard's current language."
       }
     },
     "player": {
@@ -1007,7 +1062,18 @@
       "timesUp": "Time's up",
       "getReady": "Get ready",
       "leaderboard": "Leaderboard",
-      "phaseNow": "Now: {{phase}}"
+      "phaseNow": "Now: {{phase}}",
+      "decipher": {
+        "title": "Decode the word",
+        "backspace": "Delete letter",
+        "clear": "Clear",
+        "submit": "Check",
+        "wrong": "Not quite, try again",
+        "solved": "Solved!",
+        "rank": "You're number {{rank}}",
+        "notSolved": "You didn't solve it in time",
+        "waitStart": "Get ready to decode"
+      }
     },
     "rounds": {
       "LOBBY": "Lobby",

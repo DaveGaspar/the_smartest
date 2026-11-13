@@ -13,6 +13,7 @@ import { Stage } from './Stage';
 import { IntroScene } from './scenes/IntroScene';
 import { LobbyScene } from './scenes/LobbyScene';
 import { R1Scene } from './scenes/R1Scene';
+import { DecipherScene } from './scenes/DecipherScene';
 import { ResultsScene } from './scenes/ResultsScene';
 import { TiebreakScene } from './scenes/TiebreakScene';
 import { TitleScene } from './scenes/TitleScene';
@@ -33,6 +34,9 @@ function sceneKey(state: PublicState | null): string {
     case 'R2_RESULTS':
     case 'R3_RESULTS':
       return `results-${state.results?.round}`;
+    case 'DECIPHER':
+    case 'DECIPHER_RESULTS':
+      return 'decipher';
     default:
       return state.phase;
   }
@@ -57,6 +61,9 @@ function Scene({ state }: { state: PublicState }) {
     case 'R2_RESULTS':
     case 'R3_RESULTS':
       return <ResultsScene state={state} />;
+    case 'DECIPHER':
+    case 'DECIPHER_RESULTS':
+      return <DecipherScene state={state} />;
     case 'TIEBREAK_INTRO':
     case 'TIEBREAK_QUESTION':
     case 'TIEBREAK_REVEAL':
