@@ -1,5 +1,6 @@
 import type { Lang } from '@smartest/shared';
 import { LogOut, Menu } from 'lucide-react';
+import { MotionConfig } from 'motion/react';
 import { type ComponentType, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Navigate, Route, Routes } from 'react-router';
@@ -167,9 +168,11 @@ export default function AdminApp() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="dark min-h-dvh bg-background text-foreground">
-      {children}
-      <Toaster position="top-center" richColors />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="reduce-motion-scope dark min-h-dvh bg-background text-foreground">
+        {children}
+        <Toaster position="top-center" richColors />
+      </div>
+    </MotionConfig>
   );
 }

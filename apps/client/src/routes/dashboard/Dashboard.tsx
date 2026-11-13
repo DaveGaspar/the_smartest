@@ -19,6 +19,9 @@ import { DecipherScene } from './scenes/DecipherScene';
 import { ResultsScene } from './scenes/ResultsScene';
 import { TiebreakScene } from './scenes/TiebreakScene';
 import { TitleScene } from './scenes/TitleScene';
+import { WinnerScene } from './scenes/WinnerScene';
+import { AudioDirector } from './AudioDirector';
+import { sfx } from '@/lib/sfx';
 import './dashboard.css';
 
 /** Which scene to show; the key drives the animated transition between scenes. */
@@ -82,6 +85,8 @@ function Scene({ state }: { state: PublicState }) {
     case 'R3_RESULT':
     case 'R3_SCOREBOARD':
       return <R3Scene state={state} />;
+    case 'WINNER':
+      return <WinnerScene state={state} />;
     case 'TIEBREAK_INTRO':
     case 'TIEBREAK_QUESTION':
     case 'TIEBREAK_REVEAL':
@@ -130,7 +135,13 @@ export default function Dashboard() {
       </AnimatePresence>
       {state && <QrOverlay state={state} />}
       {state && <LeaderboardOverlay state={state} />}
-      <AnimatePresence>{!soundEnabled && <SoundGate onEnable={() => setSoundEnabled(true)} />}</AnimatePresence>
+      <AudioDirector state={state} enabled={soundEnabled} />
+      <AnimatePresence>{!soundEnabled && <SoundGate
+            onEnable={() => {
+              void sfx.unlock();
+              setSoundEnabled(true);
+            }}
+          />}</AnimatePresence>
     </Stage>
   );
 }

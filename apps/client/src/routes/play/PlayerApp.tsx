@@ -1,4 +1,5 @@
 import type { JoinResult, Lang, PlayerState } from '@smartest/shared';
+import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConnectionDot } from '@/components/game/ConnectionDot';
@@ -157,7 +158,8 @@ export default function PlayerApp() {
   const title = state ? state.title[lang] : t('common.appTitle');
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-[radial-gradient(ellipse_at_top,#1b1f5e_0%,#0b0d2a_45%,#05060f_100%)] px-5 pt-4 pb-6 text-white">
+    <MotionConfig reducedMotion="user">
+    <div className="reduce-motion-scope mx-auto flex min-h-dvh max-w-md flex-col bg-[radial-gradient(ellipse_at_top,#1b1f5e_0%,#0b0d2a_45%,#05060f_100%)] px-5 pt-4 pb-6 text-white">
       <header className="mb-6 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <ConnectionDot />
@@ -174,5 +176,6 @@ export default function PlayerApp() {
         {ready ? <Screen state={state} onJoined={onJoined} /> : <Centered icon="⏳" title={t('common.loading')} />}
       </main>
     </div>
+    </MotionConfig>
   );
 }
