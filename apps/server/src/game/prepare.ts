@@ -72,7 +72,12 @@ export function buildGrid(
   size: number,
   layout?: GridCell[],
   exclude: string[] = [],
-): { cells: GridCell[]; shortages: { topicId: string; points: number; missing: number }[] } {
+): {
+  cells: GridCell[];
+  shortages: { topicId: string; points: number; missing: number }[];
+  /** Topic + points pairs with no spare question left to replace a wrongly answered cell. */
+  lowSpares: { topicId: string; points: number; count: number }[];
+} {
   const taken = new Set(exclude);
   for (const c of layout ?? []) if (c.questionId) taken.add(c.questionId);
   const pool = byUsage(repo.listQuestions().filter((q) => eligible(q, 'r3') && q.topicId));
@@ -93,12 +98,19 @@ export function buildGrid(
       cells.push({ points, questionId });
     }
   });
+  const lowSpares = [...new Set(rows)].flatMap((topicId) =>
+    ([1, 2, 3] as const).flatMap((points) => {
+      const count = pool.filter((q) => q.topicId === topicId && q.points === points && !taken.has(q.id)).length;
+      return count === 0 ? [{ topicId, points, count }] : [];
+    }),
+  );
   return {
     cells,
     shortages: [...missing].map(([k, n]) => {
       const [topicId, points] = k.split(':');
       return { topicId: topicId!, points: Number(points), missing: n };
     }),
+    lowSpares,
   };
 }
 

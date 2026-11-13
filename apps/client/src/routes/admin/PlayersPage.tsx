@@ -2,11 +2,14 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAdminStore } from '@/store/surface';
+import { Button } from '@/components/ui/button';
 import { KickButton, RenameButton } from './PlayerControls';
+import { useAdminAction } from './useAction';
 
 export function PlayersPage() {
   const { t } = useTranslation();
   const admin = useAdminStore((s) => s.state);
+  const { run } = useAdminAction();
   if (!admin) return <p className="text-muted-foreground">{t('admin.noGame')}</p>;
   const online = new Set(admin.online);
   const players = admin.game.players;
@@ -25,6 +28,15 @@ export function PlayersPage() {
             <Badge variant={p.status === 'active' ? 'secondary' : 'outline'}>{t(`admin.status.${p.status}`)}</Badge>
             {p.status !== 'kicked' && (
               <>
+                {admin.game.phase !== 'LOBBY' && (
+                  <Button
+                    variant="outline"
+                    className="min-h-11"
+                    onClick={() => void run({ type: 'setAdvance', playerId: p.id, advance: p.status !== 'active' })}
+                  >
+                    {p.status === 'active' ? t('admin.forceEliminate') : t('admin.forceAdvance')}
+                  </Button>
+                )}
                 <RenameButton player={p} />
                 <KickButton player={p} />
               </>

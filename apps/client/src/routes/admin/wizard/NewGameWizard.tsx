@@ -33,6 +33,7 @@ import { type TopicWithCount, attempt, useQuestions, useTopics, useWords } from 
 
 type GridCell = { points: 1 | 2 | 3; questionId: string | null };
 type Shortage = { topicId: string; points: number; missing: number };
+type LowSpare = { topicId: string; points: number; count: number };
 type TopicStat = { topicId: string; total: number; unused: number };
 
 const STEPS = ['settings', 'r1', 'decipher', 'r2', 'r3', 'lobby'] as const;
@@ -64,6 +65,7 @@ export function NewGameWizard() {
   const [rows, setRows] = useState<string[]>([]);
   const [cells, setCells] = useState<GridCell[]>([]);
   const [shortages, setShortages] = useState<Shortage[]>([]);
+  const [lowSpares, setLowSpares] = useState<LowSpare[]>([]);
   const [language, setLanguage] = useState<Lang>('hy');
   const [busy, setBusy] = useState(false);
   const [editingCell, setEditingCell] = useState<number | null>(null);
@@ -109,7 +111,7 @@ export function NewGameWizard() {
 
   const fillGrid = async (keepLayout: boolean) => {
     const res = await attempt(() =>
-      api<{ cells: GridCell[]; shortages: Shortage[] }>('/api/game/setup/grid', {
+      api<{ cells: GridCell[]; shortages: Shortage[]; lowSpares: LowSpare[] }>('/api/game/setup/grid', {
         method: 'POST',
         json: { rows, size: settings.r3GridSize, exclude: r1, ...(keepLayout && cells.length === rows.length * settings.r3GridSize ? { layout: cells.map((c) => ({ points: c.points, questionId: null })) } : {}) },
       }),
@@ -117,6 +119,7 @@ export function NewGameWizard() {
     if (res) {
       setCells(res.cells);
       setShortages(res.shortages);
+      setLowSpares(res.lowSpares);
     }
   };
 
@@ -273,6 +276,11 @@ export function NewGameWizard() {
             {shortages.map((s) => (
               <div key={`${s.topicId}:${s.points}`} className="text-sm text-warning">
                 {t('admin.wizard.shortage', { topic: topicName(s.topicId), points: s.points, count: s.missing })}
+              </div>
+            ))}
+            {lowSpares.map((s) => (
+              <div key={`spare-${s.topicId}:${s.points}`} className="text-sm text-warning">
+                {t('admin.wizard.sparesLow', { topic: topicName(s.topicId), points: s.points, count: s.count })}
               </div>
             ))}
             {rows.map((topicId, r) => (

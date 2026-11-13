@@ -430,7 +430,8 @@
         "summaryR1": "1-ին փուլ՝ {{count}} հարց",
         "summaryWord": "Գաղտնագիր՝ {{word}}",
         "summaryR2": "2-րդ փուլ՝ {{count}} թեմա",
-        "summaryR3": "Եզրափակիչ՝ {{count}} վանդակ"
+        "summaryR3": "Եզրափակիչ՝ {{count}} վանդակ",
+        "sparesLow": "Քիչ պահուստային հարցեր՝ «{{topic}}», {{points}} միավոր (մնացել է {{count}})"
       },
       "history": {
         "none": "Ավարտված խաղեր դեռ չկան",
@@ -483,7 +484,9 @@
         "noCandidates": "Այս թեմայում և միավորով այլ հարցեր չկան",
         "points": "{{count}} միավոր",
         "clickCell": "Սեղմի՛ր վանդակի վրա՝ հարցը փոխելու կամ տեղափոխելու համար։"
-      }
+      },
+      "forceAdvance": "Վերադարձնել խաղի մեջ",
+      "forceEliminate": "Հեռացնել փուլից"
     },
     "player": {
       "join": "Միանալ",
@@ -1112,7 +1115,8 @@
         "summaryR1": "Round 1: {{count}} questions",
         "summaryWord": "Decipher: {{word}}",
         "summaryR2": "Round 2: {{count}} topics",
-        "summaryR3": "Final: {{count}} cells"
+        "summaryR3": "Final: {{count}} cells",
+        "sparesLow": "Few spare questions: \"{{topic}}\", {{points}} points ({{count}} left)"
       },
       "history": {
         "none": "No finished games yet",
@@ -1165,7 +1169,9 @@
         "noCandidates": "No other questions with this topic and points",
         "points": "{{count}} points",
         "clickCell": "Click a cell to swap its question or move it."
-      }
+      },
+      "forceAdvance": "Put back in the game",
+      "forceEliminate": "Eliminate"
     },
     "player": {
       "join": "Join",
