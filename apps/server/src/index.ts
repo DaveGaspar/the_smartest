@@ -16,7 +16,7 @@ try {
   repo = new Repo(openDb(paths.db));
 } catch (err) {
   console.error('\n  Could not open the database at', paths.db);
-  console.error('  If better-sqlite3 failed to load, see docs/wiki/Troubleshooting.md.\n');
+  console.error('  If better-sqlite3 failed to load, see https://github.com/DaveGaspar/the_smartest/wiki/Troubleshooting\n');
   throw err;
 }
 const pinHash = repo.getSetting<string>('adminPinHash');

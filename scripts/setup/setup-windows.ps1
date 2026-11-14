@@ -111,7 +111,7 @@ if (Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue) {
 } elseif (Ask 'Add a firewall rule so phones can connect? (needs an administrator prompt)') {
   $cmd = "New-NetFirewallRule -DisplayName '$ruleName' -Direction Inbound -Protocol TCP -LocalPort $port -Action Allow -Profile Private"
   $p = Start-Process powershell -Verb RunAs -Wait -PassThru -ArgumentList '-NoProfile', '-Command', $cmd
-  if ($p.ExitCode -eq 0) { Info 'Firewall rule added.' } else { Warn 'Could not add the firewall rule. See docs/wiki/Troubleshooting.md.' }
+  if ($p.ExitCode -eq 0) { Info 'Firewall rule added.' } else { Warn 'Could not add the firewall rule. See https://github.com/DaveGaspar/the_smartest/wiki/Troubleshooting' }
 } else {
   Warn 'Skipped. If phones cannot connect, allow the port in Windows Firewall.'
 }

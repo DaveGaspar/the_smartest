@@ -197,7 +197,7 @@ When players are level at a cut-off:
 1. **Start tie-break** — the dashboard shows who is tied and how many places are at stake.
 2. **Tie-break question** — only the tied players get answer buttons.
 3. **Reveal answer** — the right players go through or stay in, according to the sudden-death rules
-   (see [Game Rules](wiki/Game-Rules.md#tie-break--sudden-death)).
+   (see [Game Rules](https://github.com/DaveGaspar/the_smartest/wiki/Game-Rules#tie-break--sudden-death)).
 4. Repeat until decided, then **Back to results**.
 
 After five questions without a result, the next one goes to the fastest correct answer. If you run

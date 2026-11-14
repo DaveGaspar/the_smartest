@@ -41,4 +41,4 @@ Activate the hook with `git config core.hooksPath .githooks`.
 - The Armenian decipher keypad grouping lives only in `packages/shared/src/config/decipherKeypads.ts`.
 - No CDNs or external APIs at runtime; fonts and assets are bundled locally.
 
-The full specification is in `docs/SPEC.md`; developer docs are in `docs/wiki/` (start at `Home.md`).
+The full specification is in `docs/SPEC.md`; developer docs are in the GitHub wiki (https://github.com/DaveGaspar/the_smartest/wiki), a separate `the_smartest.wiki` repo.

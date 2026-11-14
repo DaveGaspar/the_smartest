@@ -50,7 +50,7 @@ same Wi‑Fi. It works **fully offline**.
 ```
 
 The server prints the dashboard, admin and player URLs. The default admin PIN is `1234` — change it
-during setup or in Admin → Settings. Then follow the [event-day checklist](docs/wiki/Running-a-Game.md).
+during setup or in Admin → Settings. Then follow the [event-day checklist](https://github.com/DaveGaspar/the_smartest/wiki/Running-a-Game).
 
 ## Development
 
@@ -77,15 +77,15 @@ apps/client      React app: dashboard (/), admin (/admin), player (/play)
 apps/server      Express + Socket.IO server, SQLite storage (data in apps/server/data/)
 packages/shared  Types, socket contracts, zod schemas and the pure game engine
 scripts/         Setup and start scripts, bots, screenshots
-docs/            Wiki, admin guide, cheat sheet, specification
+docs/            Admin guide, cheat sheet, specification, screenshots
 ```
 
 ## Documentation
 
-- **[Wiki](docs/wiki/Home.md):** installation, running a game, game rules, player guide, question
+- **[Wiki](https://github.com/DaveGaspar/the_smartest/wiki):** installation, running a game, game rules, player guide, question
   bank and import, configuration, troubleshooting, architecture, development, translations, keypad.
 - **Admin guide:** [English](docs/ADMIN_GUIDE.md) · [Հայերեն](docs/ADMIN_GUIDE.hy.md)
 - **Cheat sheet:** [English](docs/ADMIN_CHEATSHEET.md) · [Հայերեն](docs/ADMIN_CHEATSHEET.hy.md)
 
 Contribution and commit rules (including for AI assistants) are in [CLAUDE.md](CLAUDE.md) and
-[Development](docs/wiki/Development.md#commit-rules).
+[Development](https://github.com/DaveGaspar/the_smartest/wiki/Development#commit-rules).
