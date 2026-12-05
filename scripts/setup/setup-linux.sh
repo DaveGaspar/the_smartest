@@ -123,7 +123,32 @@ else
   info 'No active ufw or firewalld found; nothing to do.'
 fi
 
-# 7. Git hooks ----------------------------------------------------------------------------------
+# 7. cloudflared (tunnel for players on other networks) -------------------------------------------
+step 'Checking cloudflared (lets players on other networks join)'
+case "$(uname -m)" in
+  x86_64) cf_arch=amd64 ;;
+  aarch64|arm64) cf_arch=arm64 ;;
+  armv7l|armv6l) cf_arch=arm ;;
+  *) cf_arch='' ;;
+esac
+if command -v cloudflared >/dev/null 2>&1; then
+  info 'cloudflared found.'
+elif [ -z "$cf_arch" ] || ! command -v curl >/dev/null 2>&1; then
+  warn "Can't download cloudflared here (needs curl and an x86_64 or ARM machine). Players will need the Wi-Fi."
+elif ask 'Install cloudflared to /usr/local/bin so players on other networks can join (sudo)?' y; then
+  cf_tmp="$(mktemp)"
+  if curl -fsSL -o "$cf_tmp" "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-$cf_arch" &&
+    sudo install -m 755 "$cf_tmp" /usr/local/bin/cloudflared; then
+    info "$(cloudflared --version)"
+  else
+    warn 'Could not install cloudflared. Players will need the Wi-Fi.'
+  fi
+  rm -f "$cf_tmp"
+else
+  warn 'Skipped. Players will need the Wi-Fi.'
+fi
+
+# 8. Git hooks ----------------------------------------------------------------------------------
 step 'Activating git hooks'
 if [ -d .git ] && command -v git >/dev/null 2>&1; then
   git config core.hooksPath .githooks
@@ -132,7 +157,7 @@ else
   info 'Not a git checkout; skipped.'
 fi
 
-# 8. Done ---------------------------------------------------------------------------------------
+# 9. Done ---------------------------------------------------------------------------------------
 step 'Done'
 ips="$(hostname -I 2>/dev/null || true)"
 for ip in ${ips:-localhost}; do

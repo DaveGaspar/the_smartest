@@ -116,7 +116,22 @@ if (Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue) {
   Warn 'Skipped. If phones cannot connect, allow the port in Windows Firewall.'
 }
 
-# 7. Git hooks ---------------------------------------------------------------------------------
+# 7. cloudflared (tunnel for players on other networks) -----------------------------------------
+Step 'Checking cloudflared (lets players on other networks join)'
+if (Get-Command cloudflared -ErrorAction SilentlyContinue) {
+  Info 'cloudflared found.'
+} elseif (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+  Warn 'winget is not available, so cloudflared was not installed. Players will need the Wi-Fi.'
+} elseif (Ask 'Install cloudflared with winget so players on other networks can join (may show an administrator prompt)?') {
+  winget install --id Cloudflare.cloudflared --exact --accept-package-agreements --accept-source-agreements
+  Refresh-Path
+  if (Get-Command cloudflared -ErrorAction SilentlyContinue) { Info 'cloudflared installed.' }
+  else { Warn 'cloudflared is not on PATH yet. Open a new terminal; if the start script still cannot find it, install it again.' }
+} else {
+  Warn 'Skipped. Players will need the Wi-Fi.'
+}
+
+# 8. Git hooks ---------------------------------------------------------------------------------
 Step 'Activating git hooks'
 if ((Test-Path (Join-Path $Root '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
   git config core.hooksPath .githooks
@@ -125,7 +140,7 @@ if ((Test-Path (Join-Path $Root '.git')) -and (Get-Command git -ErrorAction Sile
   Info 'Not a git checkout; skipped.'
 }
 
-# 8. Done --------------------------------------------------------------------------------------
+# 9. Done --------------------------------------------------------------------------------------
 Step 'Done'
 $ips = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
   Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.)' } | Select-Object -ExpandProperty IPAddress
