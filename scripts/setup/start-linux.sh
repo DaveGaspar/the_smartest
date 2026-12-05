@@ -11,7 +11,7 @@ if [ ! -f apps/server/dist/index.js ]; then
   npm run build
 fi
 
-PORT="$(sed -n 's/^PORT=//p' .env 2>/dev/null | tr -d '[:space:]')"
+PORT="$(sed -n 's/^PORT=//p' .env 2>/dev/null | tr -d '[:space:]' || true)"
 PORT="${PORT:-3000}"
 
 OPEN=0
@@ -22,6 +22,12 @@ for arg in "$@"; do
     --no-tunnel) TUNNEL=0 ;;
   esac
 done
+
+export PATH="$HOME/.local/bin:$PATH"
+if [ "$TUNNEL" = 1 ] && ! command -v cloudflared >/dev/null 2>&1; then
+  echo 'Installing cloudflared so players on other networks can join (skip with --no-tunnel)...'
+  ./scripts/setup/install-cloudflared.sh || echo '    Could not install cloudflared. Players will need the Wi-Fi.'
+fi
 
 if [ "$OPEN" = 1 ] && command -v xdg-open >/dev/null 2>&1; then
   (sleep 3 && xdg-open "http://localhost:$PORT/" >/dev/null 2>&1) &
