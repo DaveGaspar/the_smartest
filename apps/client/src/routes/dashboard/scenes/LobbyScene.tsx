@@ -21,10 +21,13 @@ export function JoinPanel({ state, size = 380 }: { state: PublicState; size?: nu
       >
         <QRCodeSVG value={url} size={size} level="M" bgColor="#ffffff" fgColor="#060722" />
       </motion.div>
-      <div className="text-center">
-        <div className="text-[26px] text-white/60">{t('dashboard.orOpen')}</div>
-        <div className="tabular text-[40px] font-bold tracking-wide text-white">{url.replace(/^https?:\/\//, '')}</div>
-      </div>
+      {/* A tunnel address is long and random: show the QR code only. */}
+      {!state.publicUrl && (
+        <div className="text-center">
+          <div className="text-[26px] text-white/60">{t('dashboard.orOpen')}</div>
+          <div className="tabular text-[40px] font-bold tracking-wide text-white">{url.replace(/^https?:\/\//, '')}</div>
+        </div>
+      )}
       {wifi && <div className="rounded-full bg-white/10 px-7 py-2 text-[30px] font-semibold">{t('dashboard.wifi', { name: wifi })}</div>}
     </div>
   );

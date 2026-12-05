@@ -25,7 +25,7 @@ export function QrOverlay({ state }: { state: PublicState }) {
           <div className="rounded-2xl bg-white p-4">
             <QRCodeSVG value={url} size={260} fgColor="#060722" />
           </div>
-          <div className="tabular text-[26px] font-bold">{url.replace(/^https?:\/\//, '')}</div>
+          {!state.publicUrl && <div className="tabular text-[26px] font-bold">{url.replace(/^https?:\/\//, '')}</div>}
         </motion.div>
       )}
     </AnimatePresence>
