@@ -37,6 +37,8 @@ export const env = {
   dataDir: resolveDataDir(process.env.DATA_DIR),
   /** Address players use from outside the LAN (e.g. a tunnel); replaces the LAN address in the QR code. */
   publicUrl: resolvePublicUrl(process.env.PUBLIC_URL),
+  /** TUNNEL=1: start a Cloudflare quick tunnel and use its address as publicUrl (the start scripts set it). */
+  tunnel: process.env.TUNNEL?.trim() === '1',
   /** Port the browser uses (Vite in dev). Only used for printed URLs. */
   clientPort: IS_DEV ? Number(process.env.CLIENT_PORT) || 5173 : Number(process.env.PORT) || 3000,
 };

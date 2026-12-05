@@ -52,6 +52,10 @@ same Wi‑Fi. It works **fully offline**.
 The server prints the dashboard, admin and player URLs. The default admin PIN is `1234` — change it
 during setup or in Admin → Settings. Then follow the [event-day checklist](https://github.com/DaveGaspar/the_smartest/wiki/Running-a-Game).
 
+If `cloudflared` is installed, the start scripts also open a free Cloudflare tunnel and print a link for
+players on other networks (see [Players on other networks](https://github.com/DaveGaspar/the_smartest/wiki/Running-a-Game#players-on-other-networks)).
+Pass `--no-tunnel` to skip it.
+
 ## Development
 
 ```bash

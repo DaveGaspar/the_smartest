@@ -8,6 +8,7 @@ import { createApp } from './http/app';
 import { printUrls } from './lan';
 import { createServices } from './services';
 import { attachSocketHandlers, createSocketServer } from './socket';
+import { startQuickTunnel } from './tunnel';
 
 ensureDataDirs();
 
@@ -40,8 +41,20 @@ http.on('error', (err: NodeJS.ErrnoException) => {
 
 http.listen(env.port, '0.0.0.0', () => {
   printUrls(env.clientPort, IS_DEV, env.publicUrl);
-  if (!pinHash && env.adminPin === DEFAULT_PIN) {
+  const defaultPin = !pinHash && env.adminPin === DEFAULT_PIN;
+  if (defaultPin) {
     console.warn(`  ⚠  The admin PIN is still the default (${DEFAULT_PIN}). Change ADMIN_PIN in .env or in Admin → Settings.\n`);
+  }
+  if (env.tunnel && !env.publicUrl) {
+    if (defaultPin) {
+      console.warn('  Tunnel not started: it would put /admin on the internet with the default PIN. Change the PIN, then restart.\n');
+    } else {
+      startQuickTunnel(env.port, (url) => {
+        env.publicUrl = url;
+        console.log(`  Tunnel ready. Players from anywhere (shown in the QR code): ${url}/play\n`);
+        game.broadcast();
+      });
+    }
   }
 });
 
