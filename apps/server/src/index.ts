@@ -39,7 +39,7 @@ http.on('error', (err: NodeJS.ErrnoException) => {
 });
 
 http.listen(env.port, '0.0.0.0', () => {
-  printUrls(env.clientPort, IS_DEV);
+  printUrls(env.clientPort, IS_DEV, env.publicUrl);
   if (!pinHash && env.adminPin === DEFAULT_PIN) {
     console.warn(`  ⚠  The admin PIN is still the default (${DEFAULT_PIN}). Change ADMIN_PIN in .env or in Admin → Settings.\n`);
   }

@@ -193,6 +193,7 @@ export function toPublicState(state: GameState, rt: RuntimeInfo): PublicState {
     title: { hy: state.settings.appTitle_hy, en: state.settings.appTitle_en },
     wifiHint: { hy: state.settings.wifiHint_hy, en: state.settings.wifiHint_en },
     joinHost: rt.joinHost,
+    publicUrl: rt.publicUrl,
     display: { ...state.display },
     volume: { ...state.volume },
     audio: {
@@ -315,6 +316,7 @@ export function toAdminState(state: GameState, rt: RuntimeInfo): AdminState {
     online: [...rt.online],
     dashboards: rt.dashboards,
     joinHost: rt.joinHost,
+    publicUrl: rt.publicUrl,
     lanHosts: rt.lanHosts,
     primary: primaryAction(state),
     warnings: warnings(state),

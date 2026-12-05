@@ -22,6 +22,7 @@ import { and, eq } from 'drizzle-orm';
 import { hashToken, newPlayerToken } from '../auth';
 import type { Repo } from '../db/repo';
 import { gameEvents, gamePlayers, games } from '../db/schema';
+import { env } from '../env';
 import { lanIPv4s } from '../lan';
 import type { AppServer } from '../socket/types';
 
@@ -264,6 +265,7 @@ export class Orchestrator {
       online: new Set(this.online.keys()),
       dashboards: this.dashboards,
       lanHosts,
+      publicUrl: env.publicUrl,
       joinHost: advertised && lanHosts.includes(advertised) ? advertised : (lanHosts[0] ?? 'localhost'),
       uploadsBase: '/uploads/',
     };

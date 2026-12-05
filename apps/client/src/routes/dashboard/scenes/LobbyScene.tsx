@@ -7,7 +7,7 @@ import { joinUrlFor, useLang } from '@/lib/hooks';
 export function JoinPanel({ state, size = 380 }: { state: PublicState; size?: number }) {
   const { t } = useTranslation();
   const lang = useLang();
-  const url = joinUrlFor(state.joinHost);
+  const url = joinUrlFor(state.joinHost, state.publicUrl);
   const wifi = state.wifiHint[lang] || state.wifiHint[lang === 'hy' ? 'en' : 'hy'];
   return (
     <div className="glass flex flex-col items-center gap-7 px-14 py-12">

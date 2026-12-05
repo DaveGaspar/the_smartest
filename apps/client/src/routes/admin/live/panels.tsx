@@ -49,8 +49,8 @@ export function LobbyPanel({ admin }: { admin: AdminState }) {
           <CardTitle>{t('admin.joinAddress')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="rounded-lg bg-secondary px-3 py-2 font-mono text-sm break-all">{joinUrlFor(admin.joinHost)}</div>
-          {admin.lanHosts.length > 1 && (
+          <div className="rounded-lg bg-secondary px-3 py-2 font-mono text-sm break-all">{joinUrlFor(admin.joinHost, admin.publicUrl)}</div>
+          {!admin.publicUrl && admin.lanHosts.length > 1 && (
             <div className="space-y-1">
               <div className="text-sm text-muted-foreground">{t('admin.advertisedIp')}</div>
               <Select value={admin.joinHost} onValueChange={(host) => void run({ type: 'display', patch: { advertisedHost: host } })}>

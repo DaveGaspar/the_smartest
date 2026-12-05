@@ -143,6 +143,8 @@ export interface PublicState {
   wifiHint: { hy: string; en: string };
   /** LAN host (IP) to advertise in the join QR code; the client adds its own port. */
   joinHost: string;
+  /** PUBLIC_URL from .env: when set, players join there instead of the LAN host. */
+  publicUrl: string | null;
   display: DisplayState;
   volume: VolumeState;
   audio: PublicAudio;
@@ -202,6 +204,8 @@ export interface AdminState {
   dashboards: number;
   /** LAN host (IP) to advertise in the join QR code; the client adds its own port. */
   joinHost: string;
+  /** PUBLIC_URL from .env: when set, players join there instead of the LAN host. */
+  publicUrl: string | null;
   lanHosts: string[];
   primary: PrimaryAction | null;
   warnings: I18nMessage[];
@@ -216,6 +220,8 @@ export interface RuntimeInfo {
   dashboards: number;
   /** LAN host (IP) to advertise in the join QR code; the client adds its own port. */
   joinHost: string;
+  /** PUBLIC_URL from .env: when set, players join there instead of the LAN host. */
+  publicUrl: string | null;
   lanHosts: string[];
   /** Base URL for uploaded media. */
   uploadsBase: string;

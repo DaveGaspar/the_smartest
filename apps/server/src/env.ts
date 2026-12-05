@@ -24,10 +24,19 @@ function resolveDataDir(raw: string | undefined): string {
   return isAbsolute(dir) ? dir : resolve(SERVER_ROOT, dir);
 }
 
+/** PUBLIC_URL without a trailing slash; https:// is assumed when the scheme is missing. */
+export function resolvePublicUrl(raw: string | undefined): string | null {
+  const url = raw?.trim().replace(/\/+$/, '');
+  if (!url) return null;
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+}
+
 export const env = {
   port: Number(process.env.PORT) || 3000,
   adminPin: process.env.ADMIN_PIN?.trim() || DEFAULT_PIN,
   dataDir: resolveDataDir(process.env.DATA_DIR),
+  /** Address players use from outside the LAN (e.g. a tunnel); replaces the LAN address in the QR code. */
+  publicUrl: resolvePublicUrl(process.env.PUBLIC_URL),
   /** Port the browser uses (Vite in dev). Only used for printed URLs. */
   clientPort: IS_DEV ? Number(process.env.CLIENT_PORT) || 5173 : Number(process.env.PORT) || 3000,
 };

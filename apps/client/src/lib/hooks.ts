@@ -58,8 +58,9 @@ export function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-/** Build the player join URL from the advertised LAN host and this page's port. */
-export function joinUrlFor(host: string): string {
+/** Player join URL: PUBLIC_URL when set, else the advertised LAN host with this page's port. */
+export function joinUrlFor(host: string, publicUrl: string | null): string {
+  if (publicUrl) return `${publicUrl}/play`;
   const port = window.location.port ? `:${window.location.port}` : '';
   return `${window.location.protocol}//${host}${port}/play`;
 }

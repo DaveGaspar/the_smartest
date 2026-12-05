@@ -10,7 +10,7 @@ import { Leaderboard } from './scenes/ResultsScene';
 export function QrOverlay({ state }: { state: PublicState }) {
   const { t } = useTranslation();
   const show = state.display.showQr && state.phase !== 'LOBBY';
-  const url = joinUrlFor(state.joinHost);
+  const url = joinUrlFor(state.joinHost, state.publicUrl);
   return (
     <AnimatePresence>
       {show && (

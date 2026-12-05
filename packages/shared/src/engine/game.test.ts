@@ -7,7 +7,7 @@ import { r2AvailableTopics } from './round2';
 import { r3ActivePlayer, r3CellOpen } from './round3';
 import { Driver, prepareTestGame } from './testkit';
 
-const rt: RuntimeInfo = { online: new Set(['a', 'b']), dashboards: 1, joinHost: '192.168.1.5', lanHosts: ['192.168.1.5'], uploadsBase: '/uploads/' };
+const rt: RuntimeInfo = { online: new Set(['a', 'b']), dashboards: 1, joinHost: '192.168.1.5', lanHosts: ['192.168.1.5'], publicUrl: null, uploadsBase: '/uploads/' };
 
 /** Public payloads must never contain answers before the matching reveal. */
 function assertNoLeak(state: GameState): void {

@@ -12,7 +12,7 @@ export function lanIPv4s(): string[] {
   return [...new Set(found)].sort((a, b) => rank(a) - rank(b));
 }
 
-export function printUrls(port: number, devNote: boolean): void {
+export function printUrls(port: number, devNote: boolean, publicUrl: string | null): void {
   const hosts = lanIPv4s();
   const lines = ['', '  Ամենախելացին / The Brainiest is running', ''];
   if (hosts.length === 0) {
@@ -22,6 +22,7 @@ export function printUrls(port: number, devNote: boolean): void {
     const base = `http://${host}:${port}`;
     lines.push(`  Dashboard: ${base}/`, `  Admin:     ${base}/admin`, `  Players:   ${base}/play`, '');
   }
+  if (publicUrl) lines.push(`  Players from anywhere (shown in the QR code): ${publicUrl}/play`, '');
   if (devNote) lines.push('  (dev mode: these URLs are the Vite dev server, which proxies to this API server)', '');
   console.log(lines.join('\n'));
 }
